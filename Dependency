@@ -1,0 +1,19 @@
+package com.example.springdi;
+
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class Main {
+    public static void main(String[] args) {
+        // Initialize Spring context using Java-based configuration
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+
+        // Retrieve the Student bean (Spring handles the dependency injection)
+        Student student = context.getBean(Student.class);
+
+        // Call method to demonstrate DI
+        student.displayStudentInfo();
+
+        // Close the context
+        context.close();
+    }
+}
